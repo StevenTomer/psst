@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="psst_background">#0B1016</color>
+    <color name="psst_surface">#121A23</color>
+
+    <style name="Theme.Psst" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/psst_background</item>
+        <item name="android:statusBarColor">@color/psst_background</item>
+        <item name="android:navigationBarColor">@color/psst_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
