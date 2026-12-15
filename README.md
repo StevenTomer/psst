@@ -2,9 +2,9 @@
 
 Psst is an open-source Android alarm app for alarms that should ring through the earphones you choose instead of waking everyone nearby.
 
-[Download the latest Android test APK](https://tomerhome.org/utils/android/#psst) · [GitHub releases](https://github.com/StevenTomer/psst/releases)
+[Download Psst for Android](https://tomerhome.org/utils/android/#psst) · [GitHub releases](https://github.com/StevenTomer/psst/releases)
 
-The test APK installs on Android 8.0 and later. Confirmed earphone routing requires Android 9 or later. Use **Settings → Alarm readiness → Test alarm** on your own phone before relying on a new earphone setup.
+The download page offers the signed release (package `org.psst`) and the latest test build (package `org.psst.test`), which installs as a separate app with its own alarms. Both install on Android 8.0 and later. Confirmed earphone routing requires Android 9 or later. Use **Settings → Alarm readiness → Test alarm** on your own phone before relying on a new earphone setup.
 
 ## Features
 
