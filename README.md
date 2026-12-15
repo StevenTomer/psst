@@ -4,7 +4,7 @@ Psst is an open-source Android alarm app for alarms that should ring through the
 
 [Download Psst for Android](https://tomerhome.org/utils/android/#psst) · [GitHub releases](https://github.com/StevenTomer/psst/releases)
 
-The download page offers the signed release (package `org.psst`) and the latest test build (package `org.psst.test`), which installs as a separate app with its own alarms. Both install on Android 8.0 and later. Confirmed earphone routing requires Android 9 or later. Use **Settings → Alarm readiness → Test alarm** on your own phone before relying on a new earphone setup.
+The download is a signed release (package `org.psst`) that installs over earlier releases and keeps your alarms. It installs on Android 8.0 and later. Confirmed earphone routing requires Android 9 or later. Use **Settings → Alarm readiness → Test alarm** on your own phone before relying on a new earphone setup.
 
 ## Features
 
@@ -27,7 +27,7 @@ Use JDK 21 and Android SDK platform 37.2. Set `ANDROID_HOME` or point `sdk.dir` 
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-The debug APK uses `org.psst.test`. To prepare the production bundle (`org.psst`), run `./gradlew bundleRelease`. The bundle is written to `app/build/outputs/bundle/release/app-release.aab`; sign it with the Play upload key before uploading. Keep signing keys and credentials outside the repository.
+The debug APK uses `org.psst.test` and installs beside the release app. Release APKs for the download page come from `./gradlew assembleRelease`, signed with the Psst release key (see `AGENTS.md`). To prepare the production bundle (`org.psst`), run `./gradlew bundleRelease`. The bundle is written to `app/build/outputs/bundle/release/app-release.aab`; sign it with the Play upload key before uploading. Keep signing keys and credentials outside the repository.
 
 ## Implementation notes
 
