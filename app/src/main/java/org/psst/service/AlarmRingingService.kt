@@ -288,6 +288,15 @@ class AlarmRingingService : Service() {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            // A colorized foreground-service notification is ranked above ordinary notifications in the shade.
+            .setColor(ALARM_COLOR)
+            .setColorized(true)
+            .apply {
+                // Only once the alarm is actually ringing (not while checking a SKIP alarm's device):
+                // shows as a pinned heads-up when unlocked and opens the ringing screen when locked.
+                if (snoozeSeconds != null) setFullScreenIntent(contentIntent, true)
+            }
             .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop alarm", servicePendingIntent(ACTION_DISMISS, current.id))
             .addAction(android.R.drawable.ic_media_pause, snoozeLabel(snoozeSeconds), servicePendingIntent(ACTION_SNOOZE, current.id))
             .addAction(android.R.drawable.ic_menu_edit, "Snooze for…", customSnooze)
@@ -321,6 +330,7 @@ class AlarmRingingService : Service() {
         const val EXTRA_SNOOZE_MINUTES = "org.psst.extra.SNOOZE_MINUTES"
         private const val CHANNEL_ID = "psst_alarm_controls"
         private const val NOTIFICATION_ID = 20261124
+        private const val ALARM_COLOR = 0xFF07577C.toInt()
 
         fun start(context: Context, alarmId: Long) {
             val intent = Intent(context, AlarmRingingService::class.java).apply {
